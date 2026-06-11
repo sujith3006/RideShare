@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RideFlow — Smart Travels & Shared Rides. Book intelligent, eco-friendly shared rides powered by AI routing for a smarter, greener commute." />
+  <title>RideFlow — Smart Travels & Shared Rides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M8 20 C10 14, 14 12, 16 16 C18 20, 22 18, 24 12" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="10" cy="22" r="2.5" fill="url(#logoGrad)"/>
+            <circle cx="22" cy="10" r="2.5" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">RideFlow</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#stats" class="nav-link">Impact</a></li>
+        <li><a href="#testimonials" class="nav-link">Stories</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" id="btn-login">Log In</a>
+        <a href="#" class="btn-primary" id="btn-signup" onclick="openModal('booking-modal');return false;">Book a Ride</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-badge"><span class="badge-dot"></span><span>🌿 Carbon-neutral by 2026</span></div>
+      <h1 class="hero-title">Travel <span class="gradient-text">Smarter</span>,<br/>Share the <span class="gradient-text">Journey</span></h1>
+      <p class="hero-subtitle">AI-powered ride matching that connects you with the perfect travel companions. Save money, reduce emissions, and arrive faster — together.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-hero-primary" id="btn-hero-book" onclick="openModal('booking-modal');return false;">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Book a Ride
+        </a>
+        <a href="#how-it-works" class="btn-hero-ghost" id="btn-hero-learn">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+          See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-num" data-target="2.4">0</span><span class="stat-suffix">M+</span><span class="stat-label">Rides Completed</span></div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat"><span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span><span class="stat-label">On-Time Rate</span></div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat"><span class="stat-num" data-target="340">0</span><span class="stat-suffix">K</span><span class="stat-label">CO₂ Tons Saved</span></div>
+      </div>
+    </div>
+    <div class="floating-cards">
+      <div class="float-card card-a">
+        <div class="card-icon">🚗</div>
+        <div class="card-info"><span class="card-title">Express Share</span><span class="card-sub">2 seats · ETA 4 min</span></div>
+        <span class="card-price">$3.20</span>
+      </div>
+      <div class="float-card card-b">
+        <div class="card-avatar">AK</div>
+        <div class="card-info"><span class="card-title">Arjun K. matched!</span><span class="card-sub">Same route · ⭐ 4.9</span></div>
+      </div>
+      <div class="float-card card-c">
+        <div class="card-icon">🌿</div>
+        <div class="card-info"><span class="card-title">2.3 kg CO₂ saved</span><span class="card-sub">Great job riding smart!</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Why RideFlow</span>
+        <h2 class="section-title">Everything you need for <span class="gradient-text">smarter travel</span></h2>
+        <p class="section-sub">Powered by intelligent algorithms that optimize every journey for speed, cost, and sustainability.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-large" id="feat-ai">
+          <div class="feature-bg-glow glow-purple"></div>
+          <div class="feature-icon-wrap icon-purple">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" fill="currentColor" opacity="0.3"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3 class="feature-title">AI-Powered Matching</h3>
+          <p class="feature-desc">Our intelligent algorithm analyzes 50+ factors in real-time — from traffic patterns to personal preferences — to find your perfect ride companion within seconds.</p>
+          <div class="feature-actions"><div class="feature-tag">Machine Learning</div><button class="btn-demo" onclick="openModal('modal-ai')">Try Demo →</button></div>
+        </div>
+        <div class="feature-card" id="feat-eco">
+          <div class="feature-bg-glow glow-green"></div>
+          <div class="feature-icon-wrap icon-green">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Eco-Smart Routing</h3>
+          <p class="feature-desc">Routes that minimize your carbon footprint without sacrificing speed. Track your environmental impact in real-time.</p>
+          <div class="feature-actions"><button class="btn-demo" onclick="openModal('modal-eco')">Try Demo →</button></div>
+        </div>
+        <div class="feature-card" id="feat-safe">
+          <div class="feature-bg-glow glow-blue"></div>
+          <div class="feature-icon-wrap icon-blue">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Safety First</h3>
+          <p class="feature-desc">Real-time driver verification, live trip tracking, SOS alerts, and community ratings ensure every ride is secure.</p>
+          <div class="feature-actions"><button class="btn-demo" onclick="openModal('modal-safety')">Try Demo →</button></div>
+        </div>
+        <div class="feature-card" id="feat-save">
+          <div class="feature-bg-glow glow-orange"></div>
+          <div class="feature-icon-wrap icon-orange">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Save Up to 70%</h3>
+          <p class="feature-desc">Split costs dynamically with co-passengers. The more you share, the more you save — it's that simple.</p>
+          <div class="feature-actions"><button class="btn-demo" onclick="openModal('modal-savings')">Try Calculator →</button></div>
+        </div>
+        <div class="feature-card" id="feat-sched">
+          <div class="feature-bg-glow glow-pink"></div>
+          <div class="feature-icon-wrap icon-pink">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3 class="feature-title">Smart Scheduling</h3>
+          <p class="feature-desc">Plan trips in advance, set recurring rides for your daily commute, and get notified when matches are found.</p>
+          <div class="feature-actions"><button class="btn-demo" onclick="openModal('modal-schedule')">Try Scheduler →</button></div>
+        </div>
+        <div class="feature-card feature-large" id="feat-live">
+          <div class="feature-bg-glow glow-cyan"></div>
+          <div class="feature-icon-wrap icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="feature-title">Live Trip Intelligence</h3>
+          <p class="feature-desc">Dynamic re-routing around accidents and congestion. Our system adapts every 30 seconds so you never get stuck in traffic. Real-time alerts, ETA updates, and seamless communication with co-riders built right in.</p>
+          <div class="feature-actions"><div class="feature-tag">Real-Time</div><button class="btn-demo" onclick="openModal('modal-live')">See Live Feed →</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Simple Process</span>
+        <h2 class="section-title">Ready in <span class="gradient-text">3 easy steps</span></h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-connector"></div>
+        <div class="step" id="step-1">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">📍</div>
+            <h3 class="step-title">Enter Your Route</h3>
+            <p class="step-desc">Type your pickup and destination. Set your travel time, preferences, and any special requirements — takes less than 10 seconds.</p>
+            <button class="btn-step-try" onclick="openModal('booking-modal')">Try Now →</button>
+          </div>
+        </div>
+        <div class="step" id="step-2">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">🤖</div>
+            <h3 class="step-title">AI Finds Your Match</h3>
+            <p class="step-desc">Our algorithm instantly scans thousands of nearby riders, optimizes pooled routes, and presents you with the best options ranked by savings, speed, and comfort.</p>
+            <button class="btn-step-try" onclick="openModal('modal-ai')">See AI →</button>
+          </div>
+        </div>
+        <div class="step" id="step-3">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">🚀</div>
+            <h3 class="step-title">Ride & Earn Rewards</h3>
+            <p class="step-desc">Confirm your ride, enjoy the journey, and earn GreenPoints for every shared trip. Redeem for free rides, discounts, and eco-partner rewards.</p>
+            <button class="btn-step-try" onclick="openModal('modal-savings')">Calculate →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT STATS ===== -->
+  <section class="impact" id="stats">
+    <div class="impact-bg"><div class="impact-orb"></div></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Our Impact</span>
+        <h2 class="section-title">Numbers that <span class="gradient-text">matter</span></h2>
+        <p class="section-sub">Every shared ride contributes to a cleaner, more connected world.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card" id="imp-1">
+          <div class="impact-icon">🌍</div>
+          <div class="impact-value"><span class="count-up" data-target="340">0</span>K</div>
+          <div class="impact-label">Tons of CO₂ Avoided</div>
+          <div class="impact-bar"><div class="impact-fill" style="width:85%"></div></div>
+        </div>
+        <div class="impact-card" id="imp-2">
+          <div class="impact-icon">👥</div>
+          <div class="impact-value"><span class="count-up" data-target="1.2">0</span>M+</div>
+          <div class="impact-label">Active Riders Worldwide</div>
+          <div class="impact-bar"><div class="impact-fill" style="width:72%"></div></div>
+        </div>
+        <div class="impact-card" id="imp-3">
+          <div class="impact-icon">🏙️</div>
+          <div class="impact-value"><span class="count-up" data-target="180">0</span>+</div>
+          <div class="impact-label">Cities Covered</div>
+          <div class="impact-bar"><div class="impact-fill" style="width:60%"></div></div>
+        </div>
+        <div class="impact-card" id="imp-4">
+          <div class="impact-icon">💰</div>
+          <div class="impact-value">$<span class="count-up" data-target="47">0</span>M+</div>
+          <div class="impact-label">Saved by Our Riders</div>
+          <div class="impact-bar"><div class="impact-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Real Stories</span>
+        <h2 class="section-title">Loved by <span class="gradient-text">commuters everywhere</span></h2>
+      </div>
+      <div class="testimonials-track" id="testi-track">
+        <div class="testimonial-card" id="testi-1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"RideFlow completely changed my daily commute. I went from spending ₹3000/month on cabs to just ₹900. The app is incredibly smart — it always finds me someone going the same direction!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">PR</div>
+            <div><span class="testi-name">Priya Rajan</span><span class="testi-role">Product Manager, Bangalore</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"As someone who cares deeply about the environment, RideFlow is a no-brainer. I track my carbon savings every week — it's genuinely satisfying knowing each trip makes a difference."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#059669,#0284C7)">MK</div>
+            <div><span class="testi-name">Marcus Klein</span><span class="testi-role">Climate Researcher, Berlin</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-3">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The safety features give me complete peace of mind. Live tracking, verified riders, and the SOS button mean I never worry even on late-night rides. Highly recommend!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#DB2777,#9333EA)">SA</div>
+            <div><span class="testi-name">Sofia Al-Rashid</span><span class="testi-role">Student, Dubai</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card" id="testi-4">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Scheduling recurring rides for my 9-to-5 was a game changer. RideFlow finds me a match every morning without me lifting a finger. Smart tech, great people, smoother roads."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#EA580C,#EAB308)">JT</div>
+            <div><span class="testi-name">James Torres</span><span class="testi-role">Software Engineer, NYC</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-dots" id="testi-dots">
+        <button class="testi-dot active" data-index="0" aria-label="Testimonial 1"></button>
+        <button class="testi-dot" data-index="1" aria-label="Testimonial 2"></button>
+        <button class="testi-dot" data-index="2" aria-label="Testimonial 3"></button>
+        <button class="testi-dot" data-index="3" aria-label="Testimonial 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing" id="pricing">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Transparent Pricing</span>
+        <h2 class="section-title">Plans for <span class="gradient-text">every traveler</span></h2>
+        <p class="section-sub">No hidden fees. No surge pricing surprises. Pay for what you use.</p>
+      </div>
+      <div class="pricing-toggle">
+        <span id="label-monthly" class="toggle-label active">Monthly</span>
+        <button class="toggle-switch" id="pricing-toggle" role="switch" aria-checked="false" aria-label="Toggle billing period"><span class="toggle-knob"></span></button>
+        <span id="label-yearly" class="toggle-label">Yearly <span class="save-badge">Save 20%</span></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card" id="plan-basic">
+          <div class="plan-name">Basic</div>
+          <div class="plan-price"><span class="price-currency">$</span><span class="price-amount" data-monthly="0" data-yearly="0">0</span><span class="price-period">/mo</span></div>
+          <p class="plan-desc">Perfect for occasional travellers exploring shared rides.</p>
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> 5 shared rides/month</li>
+            <li><span class="feat-check">✓</span> Basic route matching</li>
+            <li><span class="feat-check">✓</span> Safety features</li>
+            <li><span class="feat-cross">✗</span> Priority matching</li>
+            <li><span class="feat-cross">✗</span> GreenPoints rewards</li>
+            <li><span class="feat-cross">✗</span> Scheduled rides</li>
+          </ul>
+          <a href="#" class="btn-plan-ghost" id="btn-basic" onclick="openModal('booking-modal');return false;">Start Free</a>
+        </div>
+        <div class="pricing-card plan-popular" id="plan-pro">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price"><span class="price-currency">$</span><span class="price-amount" data-monthly="12" data-yearly="10">12</span><span class="price-period">/mo</span></div>
+          <p class="plan-desc">For daily commuters who want the smartest travel experience.</p>
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> Unlimited shared rides</li>
+            <li><span class="feat-check">✓</span> AI-powered matching</li>
+            <li><span class="feat-check">✓</span> Priority matching</li>
+            <li><span class="feat-check">✓</span> GreenPoints 2× rewards</li>
+            <li><span class="feat-check">✓</span> Scheduled rides</li>
+            <li><span class="feat-check">✓</span> 24/7 support</li>
+          </ul>
+          <a href="#" class="btn-plan-primary" id="btn-pro" onclick="openModal('booking-modal');return false;">Get Pro</a>
+        </div>
+        <div class="pricing-card" id="plan-fleet">
+          <div class="plan-name">Fleet</div>
+          <div class="plan-price"><span class="price-currency">$</span><span class="price-amount" data-monthly="49" data-yearly="39">49</span><span class="price-period">/mo</span></div>
+          <p class="plan-desc">For organisations and teams that commute together.</p>
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> Up to 50 team members</li>
+            <li><span class="feat-check">✓</span> Corporate dashboard</li>
+            <li><span class="feat-check">✓</span> Bulk billing & invoicing</li>
+            <li><span class="feat-check">✓</span> Custom route planning</li>
+            <li><span class="feat-check">✓</span> Carbon offset reports</li>
+            <li><span class="feat-check">✓</span> Dedicated account manager</li>
+          </ul>
+          <a href="#" class="btn-plan-ghost" id="btn-fleet">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner" id="cta">
+    <div class="cta-bg"><div class="cta-orb cta-orb-1"></div><div class="cta-orb cta-orb-2"></div></div>
+    <div class="section-container">
+      <div class="cta-content">
+        <h2 class="cta-title">Start your smarter journey <span class="gradient-text">today</span></h2>
+        <p class="cta-sub">Join 1.2 million riders already saving money, time, and the planet.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-hero-primary" id="btn-cta-app" onclick="openModal('booking-modal');return false;">Book Your First Ride</a>
+          <div class="app-badges">
+            <div class="app-badge" id="badge-ios"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span>App Store</span></div>
+            <div class="app-badge" id="badge-android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 0 0-.1521-.5676.416.416 0 0 0-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0729L4.841 5.4207a.4161.4161 0 0 0-.5677-.1521.4157.4157 0 0 0-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg><span>Google Play</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#footerLogoGrad)" stroke-width="2"/><path d="M8 20 C10 14, 14 12, 16 16 C18 20, 22 18, 24 12" stroke="url(#footerLogoGrad)" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="url(#footerLogoGrad)"/><circle cx="22" cy="10" r="2.5" fill="url(#footerLogoGrad)"/><defs><linearGradient id="footerLogoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs></svg></div>
+            <span class="logo-text">RideFlow</span>
+          </a>
+          <p class="footer-tagline">Smart travel for a smarter world. Share the ride, share the future.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" id="social-twitter" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg></a>
+            <a href="#" class="social-link" id="social-instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+            <a href="#" class="social-link" id="social-linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col"><h4 class="footer-col-title">Product</h4><ul><li><a href="#features" class="footer-link">Features</a></li><li><a href="#pricing" class="footer-link">Pricing</a></li><li><a href="#" class="footer-link">Download App</a></li><li><a href="#" class="footer-link">Changelog</a></li></ul></div>
+          <div class="footer-col"><h4 class="footer-col-title">Company</h4><ul><li><a href="#" class="footer-link">About Us</a></li><li><a href="#" class="footer-link">Careers</a></li><li><a href="#" class="footer-link">Press Kit</a></li><li><a href="#" class="footer-link">Blog</a></li></ul></div>
+          <div class="footer-col"><h4 class="footer-col-title">Support</h4><ul><li><a href="#" class="footer-link">Help Centre</a></li><li><a href="#" class="footer-link">Safety</a></li><li><a href="#" class="footer-link">Driver Sign-up</a></li><li><a href="#" class="footer-link">Contact</a></li></ul></div>
+          <div class="footer-col"><h4 class="footer-col-title">Legal</h4><ul><li><a href="#" class="footer-link">Privacy Policy</a></li><li><a href="#" class="footer-link">Terms of Service</a></li><li><a href="#" class="footer-link">Cookie Policy</a></li><li><a href="#" class="footer-link">Accessibility</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 RideFlow Technologies. All rights reserved.</p><p>Made with 💜 for a greener planet</p></div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODAL: BOOK A RIDE (5-step flow)
+  ================================================================ -->
+  <div id="booking-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Book a Ride">
+    <div class="modal-box booking-box">
+      <button class="modal-close" onclick="closeModal('booking-modal')" aria-label="Close">✕</button>
+      <!-- Step Bar -->
+      <div class="step-bar">
+        <div class="sb-step active" data-step="1"><div class="sb-dot">1</div><span>Route</span></div>
+        <div class="sb-line"></div>
+        <div class="sb-step" data-step="2"><div class="sb-dot">2</div><span>Ride Type</span></div>
+        <div class="sb-line"></div>
+        <div class="sb-step" data-step="3"><div class="sb-dot">3</div><span>Matching</span></div>
+        <div class="sb-line"></div>
+        <div class="sb-step" data-step="4"><div class="sb-dot">4</div><span>Driver</span></div>
+        <div class="sb-line"></div>
+        <div class="sb-step" data-step="5"><div class="sb-dot">5</div><span>Live Track</span></div>
+      </div>
+
+      <!-- Panel 1: Location -->
+      <div class="booking-panel active" id="bp-1">
+        <h3 class="panel-title">📍 Where are you going?</h3>
+        <div class="loc-inputs">
+          <div class="loc-row">
+            <div class="loc-dot-green"></div>
+            <div class="loc-input-wrap">
+              <input type="text" id="from-input" class="loc-input" placeholder="Pickup location..." autocomplete="off"/>
+              <div class="suggestions-box" id="from-suggestions"></div>
+            </div>
+          </div>
+          <div class="loc-connector-line"></div>
+          <div class="loc-row">
+            <div class="loc-dot-red"></div>
+            <div class="loc-input-wrap">
+              <input type="text" id="to-input" class="loc-input" placeholder="Destination..." autocomplete="off"/>
+              <div class="suggestions-box" id="to-suggestions"></div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-destinations">
+          <span class="qdest-label">Quick pick:</span>
+          <button class="qdest-btn" data-dest="to" data-val="Bangalore International Airport">✈️ Airport</button>
+          <button class="qdest-btn" data-dest="to" data-val="Indiranagar Metro Station">🚇 Metro</button>
+          <button class="qdest-btn" data-dest="to" data-val="Cubbon Park">🌳 Park</button>
+          <button class="qdest-btn" data-dest="from" data-val="Home — Koramangala">🏠 Home</button>
+        </div>
+        <button class="btn-booking-next" id="btn-next-1" disabled onclick="bookingNextStep(2)">Find Rides →</button>
+      </div>
+
+      <!-- Panel 2: Ride Type -->
+      <div class="booking-panel" id="bp-2">
+        <h3 class="panel-title">🚗 Choose your ride</h3>
+        <div class="ride-type-list">
+          <div class="ride-type-card selected" data-type="share" onclick="selectRideType(this)">
+            <div class="rtc-left">
+              <span class="rtc-icon">🚗</span>
+              <div>
+                <div class="rtc-name">Express Share</div>
+                <div class="rtc-meta">2–3 riders · Fast pickup · 4 min ETA</div>
+              </div>
+            </div>
+            <div class="rtc-right">
+              <div class="rtc-price">$3.20</div>
+              <div class="rtc-save">Save 55%</div>
+            </div>
+          </div>
+          <div class="ride-type-card" data-type="eco" onclick="selectRideType(this)">
+            <div class="rtc-left">
+              <span class="rtc-icon">🌿</span>
+              <div>
+                <div class="rtc-name">Eco Pool</div>
+                <div class="rtc-meta">Up to 4 riders · Green route · 8 min ETA</div>
+              </div>
+            </div>
+            <div class="rtc-right">
+              <div class="rtc-price">$1.80</div>
+              <div class="rtc-badge-best">Best Value</div>
+            </div>
+          </div>
+          <div class="ride-type-card" data-type="solo" onclick="selectRideType(this)">
+            <div class="rtc-left">
+              <span class="rtc-icon">⚡</span>
+              <div>
+                <div class="rtc-name">Solo Express</div>
+                <div class="rtc-meta">Just you · Fastest · 2 min ETA</div>
+              </div>
+            </div>
+            <div class="rtc-right">
+              <div class="rtc-price">$6.50</div>
+              <div class="rtc-save">Full price</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-nav">
+          <button class="btn-booking-back" onclick="bookingNextStep(1)">← Back</button>
+          <button class="btn-booking-next" onclick="bookingNextStep(3)">Match Me →</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: AI Matching -->
+      <div class="booking-panel" id="bp-3">
+        <h3 class="panel-title">🤖 Finding your perfect match...</h3>
+        <canvas id="matching-canvas" width="440" height="260"></canvas>
+        <div class="matching-info">
+          <div class="matching-status-text" id="matching-status">Scanning 847 nearby riders...</div>
+          <div class="matching-progress-bar"><div class="matching-progress-fill" id="matching-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Driver Found -->
+      <div class="booking-panel" id="bp-4">
+        <div class="match-found-badge">✓ Perfect Match Found!</div>
+        <div class="driver-profile-card">
+          <div class="dpc-avatar">AK</div>
+          <div class="dpc-info">
+            <div class="dpc-name">Arjun Kumar</div>
+            <div class="dpc-rating">⭐ 4.9 · 1,847 trips</div>
+            <div class="dpc-vehicle">🚗 Toyota Camry · KA-01-AB-2345</div>
+            <div class="dpc-badges"><span class="dpc-badge">✓ Verified</span><span class="dpc-badge">🌿 Eco Driver</span><span class="dpc-badge">💬 Friendly</span></div>
+          </div>
+          <div class="dpc-eta-card">
+            <div class="dpc-eta-min">4</div>
+            <div class="dpc-eta-label">min away</div>
+          </div>
+        </div>
+        <div class="co-riders-section">
+          <div class="cr-label">Your co-riders:</div>
+          <div class="cr-list">
+            <div class="cr-item"><div class="cr-av" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">PR</div><div><div class="cr-name">Priya R.</div><div class="cr-dest">Same route</div></div></div>
+            <div class="cr-item"><div class="cr-av" style="background:linear-gradient(135deg,#059669,#0284C7)">MK</div><div><div class="cr-name">Marco K.</div><div class="cr-dest">Drops off earlier</div></div></div>
+          </div>
+        </div>
+        <div class="ride-summary-grid">
+          <div class="rsg-item"><div class="rsg-label">Distance</div><div class="rsg-value">8.2 km</div></div>
+          <div class="rsg-item"><div class="rsg-label">ETA</div><div class="rsg-value">18 min</div></div>
+          <div class="rsg-item"><div class="rsg-label">Your Fare</div><div class="rsg-value rsg-price">$3.20</div></div>
+          <div class="rsg-item"><div class="rsg-label">CO₂ Saved</div><div class="rsg-value rsg-eco">1.8 kg 🌿</div></div>
+        </div>
+        <div class="panel-nav">
+          <button class="btn-booking-back" onclick="bookingNextStep(2)">← Back</button>
+          <button class="btn-booking-next" onclick="bookingNextStep(5)">Confirm Ride →</button>
+        </div>
+      </div>
+
+      <!-- Panel 5: Live Tracking -->
+      <div class="booking-panel" id="bp-5">
+        <h3 class="panel-title">🗺️ Live Tracking</h3>
+        <div class="map-canvas-wrap">
+          <canvas id="map-canvas" width="440" height="240"></canvas>
+          <div class="map-legend">
+            <span><span class="leg-dot" style="background:#10B981"></span>Pickup</span>
+            <span><span class="leg-dot" style="background:#EF4444"></span>Drop-off</span>
+            <span><span class="leg-dot" style="background:#7C3AED"></span>Driver</span>
+          </div>
+        </div>
+        <div class="live-track-bar">
+          <div class="ltb-driver">
+            <div class="ltb-av">AK</div>
+            <div>
+              <div class="ltb-name">Arjun Kumar</div>
+              <div class="ltb-eta" id="ltb-eta">Arriving in 4 min...</div>
+            </div>
+          </div>
+          <div class="ltb-actions">
+            <button class="ltb-btn" id="btn-share-trip" onclick="shareTrip()">📤 Share</button>
+            <button class="ltb-btn ltb-sos" id="btn-sos" onclick="triggerSOS()">🆘 SOS</button>
+          </div>
+        </div>
+        <div class="trip-progress-wrap">
+          <span class="tp-label">Driver enroute</span>
+          <div class="trip-progress-bar"><div class="trip-progress-fill" id="trip-fill"></div></div>
+          <span class="tp-label">You're here</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: AI MATCHING DEMO
+  ================================================================ -->
+  <div id="modal-ai" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-ai')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-purple"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h3 class="demo-title">AI-Powered Matching</h3><p class="demo-sub">Watch our algorithm find your ideal co-riders in real time</p></div>
+      </div>
+      <canvas id="ai-canvas" width="440" height="300"></canvas>
+      <div class="ai-matches" id="ai-matches">
+        <div class="ai-match-item" id="aim-1" style="opacity:0">
+          <div class="aim-av" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">PR</div>
+          <div class="aim-info"><div class="aim-name">Priya R.</div><div class="aim-route">Koramangala → MG Road</div></div>
+          <div class="aim-score"><div class="aim-pct" id="aim-pct-1">0%</div><div class="aim-match">Match</div></div>
+        </div>
+        <div class="ai-match-item" id="aim-2" style="opacity:0">
+          <div class="aim-av" style="background:linear-gradient(135deg,#059669,#0284C7)">MK</div>
+          <div class="aim-info"><div class="aim-name">Marco K.</div><div class="aim-route">HSR Layout → Indiranagar</div></div>
+          <div class="aim-score"><div class="aim-pct" id="aim-pct-2">0%</div><div class="aim-match">Match</div></div>
+        </div>
+        <div class="ai-match-item" id="aim-3" style="opacity:0">
+          <div class="aim-av" style="background:linear-gradient(135deg,#EA580C,#EAB308)">JT</div>
+          <div class="aim-info"><div class="aim-name">Jana T.</div><div class="aim-route">BTM Layout → Whitefield</div></div>
+          <div class="aim-score"><div class="aim-pct" id="aim-pct-3">0%</div><div class="aim-match">Match</div></div>
+        </div>
+      </div>
+      <button class="btn-demo-action" onclick="runAIDemo()">▶ Run Matching Again</button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: ECO ROUTING DEMO
+  ================================================================ -->
+  <div id="modal-eco" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-eco')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-green"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div><h3 class="demo-title">Eco-Smart Routing</h3><p class="demo-sub">Compare regular vs eco routes for the same journey</p></div>
+      </div>
+      <canvas id="eco-canvas" width="440" height="200"></canvas>
+      <div class="eco-comparison">
+        <div class="eco-route-card regular-route">
+          <div class="erc-head">🚗 Regular Route</div>
+          <div class="erc-stats">
+            <div class="erc-stat"><span class="erc-icon">📏</span><span class="erc-val" id="reg-dist">12.4 km</span><span class="erc-lbl">Distance</span></div>
+            <div class="erc-stat"><span class="erc-icon">⏱️</span><span class="erc-val" id="reg-time">28 min</span><span class="erc-lbl">Time</span></div>
+            <div class="erc-stat"><span class="erc-icon">💨</span><span class="erc-val co2-bad" id="reg-co2">3.1 kg</span><span class="erc-lbl">CO₂</span></div>
+            <div class="erc-stat"><span class="erc-icon">💰</span><span class="erc-val" id="reg-cost">$7.20</span><span class="erc-lbl">Cost</span></div>
+          </div>
+        </div>
+        <div class="eco-vs">VS</div>
+        <div class="eco-route-card eco-route">
+          <div class="erc-head">🌿 Eco Route</div>
+          <div class="erc-stats">
+            <div class="erc-stat"><span class="erc-icon">📏</span><span class="erc-val" id="eco-dist">10.8 km</span><span class="erc-lbl">Distance</span></div>
+            <div class="erc-stat"><span class="erc-icon">⏱️</span><span class="erc-val" id="eco-time">24 min</span><span class="erc-lbl">Time</span></div>
+            <div class="erc-stat"><span class="erc-icon">🌿</span><span class="erc-val co2-good" id="eco-co2">1.4 kg</span><span class="erc-lbl">CO₂</span></div>
+            <div class="erc-stat"><span class="erc-icon">💰</span><span class="erc-val" id="eco-cost">$3.20</span><span class="erc-lbl">Cost</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="eco-savings-bar">
+        <div class="esb-item"><span class="esb-label">CO₂ Reduction</span><div class="esb-track"><div class="esb-fill green-fill" id="esb-co2" style="width:0%"></div></div><span class="esb-pct" id="esb-co2-pct">55% less</span></div>
+        <div class="esb-item"><span class="esb-label">Cost Saving</span><div class="esb-track"><div class="esb-fill purple-fill" id="esb-cost" style="width:0%"></div></div><span class="esb-pct" id="esb-cost-pct">56% cheaper</span></div>
+      </div>
+      <button class="btn-demo-action" onclick="runEcoDemo()">↺ Try Another Route</button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: SAFETY DEMO
+  ================================================================ -->
+  <div id="modal-safety" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-safety')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-blue"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div><h3 class="demo-title">Safety First</h3><p class="demo-sub">Your security features, always active</p></div>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card verified">
+          <div class="sc-icon">✓</div>
+          <div class="sc-title">Driver Verified</div>
+          <div class="sc-detail">Background check · License confirmed · Photo ID matched</div>
+        </div>
+        <div class="safety-card live-track">
+          <div class="sc-icon">📍</div>
+          <div class="sc-title">Live GPS Tracking</div>
+          <div class="sc-detail">Real-time position shared with trusted contacts</div>
+          <div class="sc-live-dot"><span class="live-pulse"></span> LIVE</div>
+        </div>
+        <div class="safety-card ratings">
+          <div class="sc-icon">⭐</div>
+          <div class="sc-title">Community Ratings</div>
+          <div class="sc-detail">Every rider and driver is rated after each trip</div>
+          <div class="rating-stars-demo">
+            <span class="rd-star active">★</span><span class="rd-star active">★</span><span class="rd-star active">★</span><span class="rd-star active">★</span><span class="rd-star active">★</span>
+          </div>
+        </div>
+        <div class="safety-card share-trip">
+          <div class="sc-icon">📤</div>
+          <div class="sc-title">Share Trip</div>
+          <div class="sc-detail">Send live tracking link to family or friends</div>
+          <button class="sc-btn" onclick="safetyShareDemo()">Share Now</button>
+        </div>
+      </div>
+      <div class="sos-section">
+        <div class="sos-info">
+          <h4>Emergency SOS</h4>
+          <p>One tap connects you to emergency services and alerts your trusted contacts with your exact location.</p>
+        </div>
+        <button class="sos-btn-demo" id="sos-demo-btn" onclick="sosDemoAction()">🆘 SOS</button>
+      </div>
+      <div class="sos-alert hidden" id="sos-alert">
+        <span>🚨 SOS activated! Emergency services and 3 contacts notified. Location shared.</span>
+        <button onclick="document.getElementById('sos-alert').classList.add('hidden')">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: SAVINGS CALCULATOR
+  ================================================================ -->
+  <div id="modal-savings" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-savings')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-orange"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h3 class="demo-title">Savings Calculator</h3><p class="demo-sub">See how much you'd save switching to RideFlow</p></div>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-col">
+          <div class="calc-field">
+            <label for="calc-distance">Daily commute distance</label>
+            <div class="calc-slider-wrap">
+              <input type="range" id="calc-distance" min="2" max="40" value="12" oninput="updateCalculator()"/>
+              <span class="calc-val" id="val-distance">12 km</span>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="calc-days">Days per week you commute</label>
+            <div class="calc-slider-wrap">
+              <input type="range" id="calc-days" min="1" max="7" value="5" oninput="updateCalculator()"/>
+              <span class="calc-val" id="val-days">5 days</span>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="calc-rate">Current cost per km ($)</label>
+            <div class="calc-slider-wrap">
+              <input type="range" id="calc-rate" min="0.3" max="2.0" value="0.8" step="0.1" oninput="updateCalculator()"/>
+              <span class="calc-val" id="val-rate">$0.80</span>
+            </div>
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="cr-card current">
+            <div class="crc-label">Current spending</div>
+            <div class="crc-amount" id="curr-monthly">$384</div>
+            <div class="crc-period">per month</div>
+          </div>
+          <div class="cr-arrow">→</div>
+          <div class="cr-card rideflow">
+            <div class="crc-label">With RideFlow</div>
+            <div class="crc-amount savings-amt" id="ride-monthly">$130</div>
+            <div class="crc-period">per month</div>
+          </div>
+        </div>
+      </div>
+      <div class="savings-breakdown">
+        <div class="sb-row"><span class="sb-key">Monthly savings</span><span class="sb-val green-text" id="save-monthly">$254</span></div>
+        <div class="sb-row"><span class="sb-key">Yearly savings</span><span class="sb-val green-text" id="save-yearly">$3,048</span></div>
+        <div class="sb-row"><span class="sb-key">CO₂ reduced</span><span class="sb-val green-text" id="save-co2">45 kg/month</span></div>
+        <div class="sb-row"><span class="sb-key">Savings rate</span><span class="sb-val green-text" id="save-pct">66%</span></div>
+      </div>
+      <button class="btn-demo-action" onclick="openModal('booking-modal');closeModal('modal-savings')">Start Saving Now →</button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: SMART SCHEDULER
+  ================================================================ -->
+  <div id="modal-schedule" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-schedule')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-pink"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div><h3 class="demo-title">Smart Scheduler</h3><p class="demo-sub">Plan and automate your recurring commute rides</p></div>
+      </div>
+      <div class="schedule-layout">
+        <div class="calendar-wrap">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeCalMonth(-1)">‹</button>
+            <span class="cal-month-label" id="cal-month-label">June 2026</span>
+            <button class="cal-nav" onclick="changeCalMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <div class="schedule-panel">
+          <div class="sp-title">Scheduled Rides</div>
+          <div class="scheduled-rides" id="scheduled-rides">
+            <div class="sched-item"><div class="si-time">08:30 AM</div><div class="si-info"><div class="si-route">Home → Office</div><div class="si-recur">🔁 Mon–Fri</div></div><div class="si-status matched">Matched</div></div>
+            <div class="sched-item"><div class="si-time">06:00 PM</div><div class="si-info"><div class="si-route">Office → Home</div><div class="si-recur">🔁 Mon–Fri</div></div><div class="si-status matched">Matched</div></div>
+            <div class="sched-item"><div class="si-time">10:00 AM</div><div class="si-info"><div class="si-route">Home → Gym</div><div class="si-recur">📅 Sat only</div></div><div class="si-status pending">Searching...</div></div>
+          </div>
+          <button class="btn-add-ride" onclick="addScheduledRide()">+ Schedule New Ride</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: LIVE INTELLIGENCE
+  ================================================================ -->
+  <div id="modal-live" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <button class="modal-close" onclick="closeModal('modal-live')" aria-label="Close">✕</button>
+      <div class="demo-header">
+        <div class="demo-icon-wrap icon-cyan"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h3 class="demo-title">Live Trip Intelligence</h3><p class="demo-sub">Real-time updates, re-routing, and in-trip alerts</p></div>
+      </div>
+      <div class="live-layout">
+        <div class="live-eta-card">
+          <div class="lec-label">Estimated Arrival</div>
+          <div class="lec-time" id="live-eta-display">18:42</div>
+          <div class="lec-sub" id="live-eta-sub">On schedule · 14 min remaining</div>
+          <div class="lec-route">📍 HSR Layout → 🏁 Indiranagar</div>
+        </div>
+        <div class="live-feed" id="live-feed">
+          <div class="lf-header"><span class="lf-live-dot"><span class="live-pulse"></span>LIVE</span> Traffic Intelligence Feed</div>
+          <div class="lf-items" id="lf-items">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="live-chat">
+        <div class="lc-header">💬 Co-rider Chat</div>
+        <div class="lc-messages" id="lc-messages">
+          <div class="lc-msg other"><div class="lc-av" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">PR</div><div class="lc-bubble">Hey, ETA looks good! 👍</div></div>
+          <div class="lc-msg me"><div class="lc-bubble me-bubble">Yeah! See you at the pickup point</div></div>
+        </div>
+        <div class="lc-input-row">
+          <input type="text" id="lc-input" class="lc-input" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChatMsg()"/>
+          <button class="lc-send" onclick="sendChatMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
